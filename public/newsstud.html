@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News by Students</title>
+  <style>
+    /* Similar styling to the event pages, adjust for news */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+
+    .form-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .form-modal.active {
+      display: flex;
+    }
+
+    .form-container {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 400px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      max-height: 90%;
+    }
+
+    .form-container h2 {
+      margin-top: 0;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .form-container label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .form-container input,
+    .form-container textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .form-container button {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border-radius: 4px;
+      width: 100%;
+    }
+
+    .form-container button:hover {
+      background: #218838;
+    }
+
+    .news-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .news-card {
+      background: white;
+      border: 2px solid #28a745; /* Green for student */
+      border-radius: 8px;
+      padding: 20px;
+      width: 300px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .news-card.alumni {
+      border-color: #007bff; /* Blue for alumni */
+    }
+
+    #addNewsButton {
+      background: #28a745;
+      color: white;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    #addNewsButton:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+  <h1>News by Students</h1>
+  <div class="news-container" id="newsContainer"></div>
+
+  <button id="addNewsButton">Add New News</button>
+
+  <div class="form-modal" id="formModal">
+    <div class="form-container">
+      <h2>Add New News</h2>
+      <form id="newsForm">
+        <label for="title">News Title:</label>
+        <input type="text" id="title" name="title" required>
+
+        <label for="description">News Description:</label>
+        <textarea id="description" name="description" required></textarea>
+
+        <label for="author">Author (Student or Alumni):</label>
+        <input type="text" id="author" name="author" required>
+
+        <label for="date">News Date:</label>
+        <input type="date" id="date" name="date" required>
+
+        <button type="submit">Add News</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const addNewsButton = document.getElementById('addNewsButton');
+    const formModal = document.getElementById('formModal');
+
+    addNewsButton.addEventListener('click', () => {
+      formModal.classList.add('active');
+    });
+
+    formModal.addEventListener('click', (e) => {
+      if (e.target === formModal) {
+        formModal.classList.remove('active');
+      }
+    });
+
+    async function fetchNews() {
+      const response = await fetch('/api/news');
+      const news = await response.json();
+
+      const newsContainer = document.getElementById('newsContainer');
+      newsContainer.innerHTML = '';
+      news.forEach(newsItem => {
+        const newsCard = document.createElement('div');
+        newsCard.className = `news-card ${newsItem.author.toLowerCase() === 'alumni' ? 'alumni' : ''}`;
+        newsCard.innerHTML = `
+          <h3>${newsItem.title}</h3>
+          <p><strong>Description:</strong> ${newsItem.description}</p>
+          <p><strong>Author:</strong> ${newsItem.author}</p>
+          <p><strong>Date:</strong> ${newsItem.date}</p>
+        `;
+        newsContainer.appendChild(newsCard);
+      });
+    }
+
+    document.getElementById('newsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(e.target);
+      const newsData = Object.fromEntries(formData.entries());
+
+      await fetch('/api/news', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newsData),
+      });
+
+      e.target.reset();
+      formModal.classList.remove('active');
+      fetchNews();
+    });
+
+    fetchNews();
+  </script>
+</body>
+</html>

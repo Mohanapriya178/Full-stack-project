@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latest News</title>
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #f4f4f9;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+.news-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin: 20px;
+}
+
+.news-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+}
+
+.news-card h2 {
+  font-size: 1.2rem;
+  color: #007BFF;
+}
+
+.news-card p {
+  color: #555;
+}
+
+.news-card a {
+  display: inline-block;
+  margin-top: 10px;
+  text-decoration: none;
+  color: #007BFF;
+}
+
+.news-card a:hover {
+  text-decoration: underline;
+}
+
+  </style>
+</head>
+<body>
+  <h1>Latest News</h1>
+  <div class="news-container">
+    <% if (articles.length > 0) { %>
+      <% articles.forEach(article => { %>
+        <div class="news-card">
+          <h2><%= article.title %></h2>
+          <p><%= article.description || 'No description available.' %></p>
+          <a href="<%= article.url %>" target="_blank">Read more</a>
+        </div>
+      <% }); %>
+    <% } else { %>
+      <p>No news articles available right now.</p>
+    <% } %>
+  </div>
+</body>
+</html>

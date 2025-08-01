@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alumni Signup</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .signup-container {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 40px 30px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      width: 400px;
+      text-align: center;
+    }
+
+    .signup-container h1 {
+      margin-bottom: 30px;
+      font-size: 28px;
+      color: #333333;
+      font-weight: 600;
+    }
+
+    .signup-form label {
+      display: block;
+      margin-bottom: 5px;
+      text-align: left;
+      color: #555555;
+    }
+
+    .signup-form input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #cccccc;
+      border-radius: 5px;
+    }
+
+    .signup-form button {
+      background-color: #007bff;
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .signup-form button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h1>Alumni Signup</h1>
+    <form class="signup-form" action="/alumni_signup" method="POST">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+      <label for="registerNumber">Register Number:</label>
+      <input type="text" id="registerNumber" name="registerNumber" placeholder="Enter your register number" required>
+
+      <label for="companyName">Company Name:</label>
+      <input type="text" id="companyName" name="companyName" placeholder="Enter your company name" required>
+
+      <label for="position">Position:</label>
+      <input type="text" id="position" name="position" placeholder="Enter your position" required>
+
+      <label for="batch">Batch:</label>
+      <input type="text" id="batch" name="batch" placeholder="Enter your batch" required>
+
+      <label for="yearOfPassout">Year of Passout:</label>
+      <input type="number" id="yearOfPassout" name="yearOfPassout" placeholder="Enter your year of passout" required>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+      <button type="submit">Signup</button>
+    </form>
+  </div>
+</body>
+</html>

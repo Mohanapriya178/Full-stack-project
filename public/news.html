@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Industry News</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        header {
+            background-color: #004e92;
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        main {
+            padding: 2rem 5%;
+        }
+
+        .news-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .news-card h3 {
+            margin: 0;
+            padding: 1rem;
+            font-size: 1.25rem;
+            background-color: #004e92;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .news-card p {
+            padding: 1rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .news-card a {
+            text-decoration: none;
+            text-align: center;
+            padding: 0.75rem;
+            background-color: #004e92;
+            color: white;
+            font-weight: bold;
+            border-top: 1px solid #ddd;
+            transition: background-color 0.3s;
+        }
+
+        .news-card a:hover {
+            background-color: #003366;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: #004e92;
+            color: white;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        IT Industry News
+        <nav>
+                <a href="main.html" style="color: #333;margin-right: 20px;">Back</a>
+                
+        </nav>
+
+    </header>
+
+    <main>
+        <div class="news-container">
+            <div class="news-card">
+                <h3>News of Alumni and Student</h3>
+                <p>The news about the innovations and the achievements of the Alumni and Students.</p>
+                <a href="newsstud.html" target="_blank">Read More</a>
+            </div>
+
+            <div class="news-card">
+                <h3>IT Services Market Outlook</h3>
+                <p>The IT services sector sees growth opportunities as companies decide between expansion or consolidation.</p>
+                <a href="https://www.forbes.com/sites/emilsayegh/2025/01/27/sell-hold-or-grow-navigating-the-it-services-market-in-2025/?utm_source=chatgpt.com" target="_blank">Read More</a>
+            </div>
+
+            <div class="news-card">
+                <h3>Indian IT Industry's Budget Expectations</h3>
+                <p>India's IT sector seeks government support for deeptech innovation and regulatory clarity.</p>
+                <a href="https://economictimes.indiatimes.com/tech/it/articlelist/78570530.cms?utm_source=chatgpt.com" target="_blank">Read More</a>
+            </div>
+
+            <div class="news-card">
+                <h3>Arm's Role in AI Investment</h3>
+                <p>Arm leverages its chip designs to dominate the AI investment boom and strengthen global partnerships.</p>
+                <a href="https://www.ft.com/content/80a1e79e-b662-40e9-9b41-6d1070f694a8?utm_source=chatgpt.com" target="_blank">Read More</a>
+            </div>
+
+            <div class="news-card">
+                <h3>AI's Impact on IT Employment</h3>
+                <p>AI automation tools raise questions about the evolving role of programmers in the workforce.</p>
+                <a href="https://en.wikipedia.org/wiki/Information_technology_in_India?utm_source=chatgpt.com" target="_blank">Read More</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2025 IT Industry News Portal
+    </footer>
+</body>
+</html>

@@ -1,0 +1,193 @@
+  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiruthika G Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-image: url('https://www.nawpic.com/media/2020/black-and-gold-nawpic-19.jpg');  /* Replace 'your-image.jpg' with the actual image path */
+            background-size: cover;
+        }
+
+        .profile-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            width: 40%;
+            max-width: 800px;
+            height: auto;
+            float: left;
+        }
+
+        .profile-container img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        .internship-details {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            width: 40%;
+            height: auto;
+            float: right;
+            display: none; /* Initially hidden */
+        }
+
+        .internship-list {
+            margin-top: 20px;
+        }
+
+        .internship-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .internship-list li {
+            margin-bottom: 10px;
+            background-color: #f4f4f4;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .internship-list li:hover {
+            background-color: #ddd;
+        }
+
+        .back-link {
+            margin-top: 20px;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-link:hover {
+            background-color: #0056b3;
+        }
+
+        .apply-form {
+            margin-top: 20px;
+        }
+
+        .apply-form input, .apply-form select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .apply-form button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .apply-form button:hover {
+            background-color: #218838;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <h1>Kiruthika G</h1>
+        <img src="C:\Users\Abinaya R\Pictures\kiru.jpeg" alt="Kiruthika G Photo">
+        <p><strong>Graduation Year:</strong> 2022</p>
+        <p><strong>Current Position:</strong> Developer at Zoople</p>
+        <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/alumni1">Alumni LinkedIn</a></p>
+        <p><strong>Biography:</strong> This alumni has been working in the tech industry for over 2 years...</p>
+
+        <!-- Internship List -->
+        <div class="internship-list">
+            <h2>Available Internships</h2>
+            <ul>
+                <li onclick="showInternshipDetails('Full Stack Development Internship', '6 months', 'React.js, Node.js, and MongoDB')">Full Stack Development Internship</li>
+                <li onclick="showInternshipDetails('Data Science Internship', '3 months', 'Machine learning, data analysis, and Python')">Data Science Internship</li>
+                <li onclick="showInternshipDetails('Mobile App Development Internship', '4 months', 'Android development with Java and Kotlin')">Mobile App Development Internship</li>
+            </ul>
+        </div>
+
+        <!-- Back to the home page link -->
+        <a href="home.html" class="back-link">Back to Home</a>
+    </div>
+
+    <!-- Internship Details and Apply Form -->
+    <div class="internship-details" id="internshipDetails">
+        <h2 id="internshipTitle"></h2>
+        <p><strong>Duration:</strong> <span id="internshipDuration"></span></p>
+        <p><strong>Course Details:</strong> <span id="internshipCourseDetails"></span></p>
+
+        <!-- Apply Form -->
+        <div class="apply-form">
+            <h3>Apply for this Internship</h3>
+            <form id="applyForm">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                <label for="year">Year of studying:</label>
+                <select id="year" name="year" required>
+                    <option value="2">II</option>
+                    <option value="3">III</option>
+                    <option value="4">IV</option>
+                </select>
+
+                <button type="submit">Apply</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Function to display internship details and application form
+        function showInternshipDetails(title, duration, courseDetails) {
+            document.getElementById('internshipDetails').style.display = 'block'; // Show the details section
+            document.getElementById('internshipTitle').innerText = title;
+            document.getElementById('internshipDuration').innerText = duration;
+            document.getElementById('internshipCourseDetails').innerText = courseDetails;
+        }
+
+        // Handle form submission
+        document.getElementById("applyForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent form submission
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const yearOfStudy = document.getElementById("year").value;
+
+            if (name && email && yearOfStudy) {
+                alert("Thank you, ${name}! Your application for the internship has been submitted.");
+                // Reset form after submission
+                document.getElementById("applyForm").reset();
+            } else {
+                alert("Please fill all the fields.");
+            }
+        });
+    </script>
+
+</body>
+</html>

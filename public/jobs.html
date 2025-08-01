@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Postings</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+
+    .job-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .job-card {
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 20px;
+      width: 300px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .job-card h3 {
+      margin-top: 0;
+    }
+
+    .job-card p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+    footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        header {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: flex-end;
+            margin-right: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            padding: 10px 20px;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+        }
+
+  </style>
+</head>
+<body>
+  <header>
+      <nav>
+          <ul>
+              <li><a href="main.html">Back</a></li>
+              
+          </ul>
+      </nav>
+  </header>
+
+  <h1>Available Job Postings</h1>
+  <div class="job-container" id="jobContainer"></div>
+
+  <script>
+    async function fetchJobs() {
+      const response = await fetch('/api/jobs');
+      const jobs = await response.json();
+
+      const jobContainer = document.getElementById('jobContainer');
+      jobs.forEach(job => {
+        const jobCard = document.createElement('div');
+        jobCard.className = 'job-card';
+        jobCard.innerHTML = `
+          <h3>${job.companyName}</h3>
+          <p><strong>Position:</strong> ${job.position}</p>
+          <p><strong>Experience Required:</strong> ${job.experience}</p>
+          <p><strong>Company Address:</strong> ${job.address}</p>
+          <p><strong>Interview Date:</strong> ${job.dateOfInterview}</p>
+          <p><strong>Apply By:</strong> ${job.endDate}</p>
+        `;
+        jobContainer.appendChild(jobCard);
+      });
+    }
+
+    fetchJobs();
+  </script>
+   <footer>
+    <p>&copy; 2025 Alumni Association Platform. All rights reserved.</p>
+    <p>Developed by M. Mohanapriya</p>
+</footer>
+</body>
+</html>
